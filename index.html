@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ayane Takeuchi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --accent: #2B5F8E;
+    --accent-light: #D6E8F5;
+    --accent-dark: #1A3F62;
+    --ink: #1C1C1C;
+    --muted: #6B6B6B;
+    --border: #E2DDD6;
+    --warm: #C4955A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%;
+    z-index: 100;
+    padding: 1.2rem 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(247,245,240,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.07); }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--accent-dark);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .nav-burger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: all .3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 5vw 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; right: 0; top: 0;
+    width: 55%; height: 100%;
+    background:
+      radial-gradient(circle at 70% 30%, var(--accent-light) 0%, transparent 60%),
+      linear-gradient(135deg, #EAF3FB 0%, #F7F5F0 60%);
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 0;
+  }
+  .hero-dots {
+    position: absolute; right: 6%; top: 18%;
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px;
+    opacity: .18; z-index: 1;
+  }
+  .hero-dots span { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); display: block; }
+  .hero-content { position: relative; z-index: 2; max-width: 560px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--warm);
+    background: rgba(196,149,90,.1);
+    padding: .3rem .85rem;
+    border-radius: 50px;
+    margin-bottom: 1.4rem;
+    opacity: 0; animation: fadeUp .6s .2s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.05;
+    color: var(--accent-dark);
+    margin-bottom: .6rem;
+    opacity: 0; animation: fadeUp .7s .35s forwards;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-title {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: .04em;
+    margin-bottom: 1.6rem;
+    opacity: 0; animation: fadeUp .7s .5s forwards;
+  }
+  .hero-tagline {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--ink);
+    max-width: 440px;
+    margin-bottom: 2.2rem;
+    opacity: 0; animation: fadeUp .7s .65s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .7s .8s forwards;
+  }
+  .btn {
+    padding: .75rem 1.8rem;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .88rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .25s;
+    border: 2px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(43,95,142,.3); }
+  .btn-outline { background: transparent; color: var(--accent); border-color: var(--accent); }
+  .btn-outline:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+    padding-left: 3vw;
+  }
+  .hero-card {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 2.5rem;
+    box-shadow: 0 24px 60px rgba(43,95,142,.12);
+    max-width: 340px;
+    width: 100%;
+    opacity: 0; animation: fadeIn .9s .7s forwards;
+    border: 1px solid var(--border);
+  }
+  .hero-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-light), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.2rem;
+  }
+  .hero-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: .25rem;
+    color: var(--accent-dark);
+  }
+  .hero-card p { font-size: .85rem; color: var(--muted); margin-bottom: 1.4rem; }
+  .stat-row { display: flex; gap: 1.2rem; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--accent); display: block; }
+  .stat-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; }
+  .lang-chips { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.4rem; }
+  .chip {
+    font-size: .72rem; font-weight: 600; letter-spacing: .05em;
+    padding: .25rem .75rem; border-radius: 50px;
+    background: var(--accent-light); color: var(--accent-dark);
+  }
+  .chip.warm { background: rgba(196,149,90,.12); color: var(--warm); }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 100px 5vw; }
+  .section-label {
+    font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    font-weight: 600; color: var(--warm);
+    display: flex; align-items: center; gap: .6rem;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 28px; height: 2px; background: var(--warm);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    color: var(--accent-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: start;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.85;
+    color: #3A3A3A; margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+  .about-text p strong { font-weight: 600; color: var(--accent-dark); }
+  .about-highlights {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin-top: 1.8rem;
+  }
+  .highlight-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .highlight-item:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(43,95,142,.1); }
+  .highlight-icon { font-size: 1.4rem; margin-bottom: .5rem; }
+  .highlight-item h4 { font-size: .88rem; font-weight: 600; color: var(--ink); margin-bottom: .2rem; }
+  .highlight-item p { font-size: .8rem; color: var(--muted); line-height: 1.5; margin: 0; }
+
+  .skills-block { margin-top: .5rem; }
+  .skills-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--accent-dark);
+    margin-bottom: 1.5rem;
+  }
+  .skill-group { margin-bottom: 1.4rem; }
+  .skill-group-label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: .6rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .skill-tag {
+    font-size: .8rem; font-weight: 500; padding: .3rem .8rem;
+    border-radius: 4px;
+    background: var(--accent-light); color: var(--accent-dark);
+    border: 1px solid rgba(43,95,142,.12);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1100px; margin: 0 auto; }
+  .exp-column h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; color: var(--accent-dark);
+    margin-bottom: 1.4rem;
+    padding-bottom: .6rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .timeline { position: relative; padding-left: 1.6rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 6px; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .tl-item { position: relative; margin-bottom: 1.8rem; }
+  .tl-item::before {
+    content: ''; position: absolute;
+    left: -1.6rem; top: 5px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+  }
+  .tl-date { font-size: .74rem; letter-spacing: .07em; color: var(--warm); font-weight: 600; text-transform: uppercase; margin-bottom: .2rem; }
+  .tl-role { font-size: .98rem; font-weight: 600; color: var(--ink); margin-bottom: .15rem; }
+  .tl-org { font-size: .85rem; color: var(--accent); font-weight: 500; margin-bottom: .5rem; }
+  .tl-desc { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+  .tl-desc li { margin-bottom: .25rem; padding-left: .2rem; }
+  .tl-desc ul { padding-left: 1rem; }
+
+  /* ── PROJECTS / PORTFOLIO ── */
+  #projects { background: var(--surface); }
+  .projects-intro { max-width: 560px; margin-bottom: 3rem; }
+  .projects-intro p { font-size: 1.05rem; line-height: 1.75; color: var(--muted); font-weight: 300; }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+  }
+  .proj-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column;
+  }
+  .proj-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(43,95,142,.12); }
+  .proj-banner {
+    height: 130px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .proj-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: inherit;
+    opacity: .15;
+  }
+  .proj-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+  .proj-tag {
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+    color: var(--warm); margin-bottom: .5rem;
+  }
+  .proj-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--accent-dark); margin-bottom: .6rem; }
+  .proj-body p { font-size: .875rem; line-height: 1.7; color: var(--muted); flex: 1; margin-bottom: 1.2rem; }
+  .proj-footer { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .proj-btn {
+    font-size: .78rem; font-weight: 600; padding: .4rem 1rem;
+    border-radius: 4px; text-decoration: none; cursor: pointer;
+    transition: all .2s; border: 1.5px solid var(--accent);
+    color: var(--accent); background: transparent;
+  }
+  .proj-btn:hover { background: var(--accent); color: #fff; }
+  .proj-btn.solid { background: var(--accent); color: #fff; }
+  .proj-btn.solid:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+  /* ── LEADERSHIP ── */
+  #leadership { background: var(--bg); }
+  .lead-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; max-width: 1100px; }
+  .lead-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all .2s;
+  }
+  .lead-card:hover { border-color: var(--accent); box-shadow: 0 8px 24px rgba(43,95,142,.1); }
+  .lead-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+  .lead-card h3 { font-size: .98rem; font-weight: 600; color: var(--ink); margin-bottom: .2rem; }
+  .lead-card .role { font-size: .8rem; color: var(--accent); font-weight: 500; margin-bottom: .6rem; }
+  .lead-card p { font-size: .83rem; line-height: 1.65; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--accent-dark);
+    color: #fff;
+    text-align: center;
+    padding: 90px 5vw;
+  }
+  #contact .section-label { color: var(--warm); justify-content: center; }
+  #contact .section-label::before { background: var(--warm); }
+  #contact .section-title { color: #fff; }
+  #contact .sub { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,.65); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.75; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .75rem 1.6rem; border-radius: 6px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    color: #fff; text-decoration: none;
+    font-size: .88rem; font-weight: 500;
+    transition: all .2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); }
+  .contact-link svg { width: 18px; height: 18px; }
+  .footer-note { font-size: .78rem; color: rgba(255,255,255,.35); margin-top: 3rem; letter-spacing: .05em; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    #hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-bg-pattern { display: none; }
+    .hero-visual { padding: 2rem 0 0; justify-content: flex-start; }
+    .hero-card { max-width: 100%; }
+    .about-grid, .exp-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; flex-direction: column; position: fixed; top: 64px; left: 0; width: 100%; background: var(--bg); padding: 1.5rem 5vw; border-bottom: 1px solid var(--border); gap: 1.2rem; }
+    .nav-links.open { display: flex; }
+    .nav-burger { display: flex; }
+  }
+  @media (max-width: 520px) {
+    .about-highlights { grid-template-columns: 1fr; }
+    .hero-name { font-size: 2.6rem; }
+    section { padding: 70px 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">AT.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-dots" id="heroDots"></div>
+
+  <div class="hero-content">
+    <span class="hero-tag">☕ Barista · Student · Creative</span>
+    <h1 class="hero-name">Ayane<br><em>Takeuchi</em></h1>
+    <p class="hero-title">Accounting Student @ Orange Coast College · Costa Mesa, CA</p>
+    <p class="hero-tagline">Bridging cultures through hospitality, creativity, and precision — from Tokyo coffee bars to California classrooms.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">Explore My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-avatar">AT</div>
+      <h3>Ayane Takeuchi</h3>
+      <p>Orange Coast College · Accounting · 2025–</p>
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-num">4+</span>
+          <span class="stat-label">Years Service</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Roles Held</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">B2</span>
+          <span class="stat-label">English Level</span>
+        </div>
+      </div>
+      <div class="lang-chips">
+        <span class="chip">🇯🇵 Japanese Native</span>
+        <span class="chip warm">🇺🇸 English B2</span>
+        <span class="chip">☕ Starbucks Certified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title reveal">Passion for<br>People & Craft</h2>
+      <p class="reveal">I'm Ayane — a Japanese student living in Southern California, currently studying Accounting at Orange Coast College. I grew up in Japan, where I discovered a deep love for the art of hospitality while working in cafés and restaurants from an early age.</p>
+      <p class="reveal">After earning my <strong>Starbucks Barista Certification in Japan</strong> and spending four years honing my craft in fast-paced service environments, I made the leap to the US to pursue new academic and personal challenges. I thrive in environments where attention to detail, warm communication, and real teamwork come together.</p>
+      <p class="reveal">Beyond the counter, I've led large student organizations, co-produced a film festival in Tokyo, and promoted events as a public relations officer — experiences that shaped my ability to connect with people across cultures and contexts.</p>
+
+      <div class="about-highlights reveal">
+        <div class="highlight-item">
+          <div class="highlight-icon">☕</div>
+          <h4>Barista Certified</h4>
+          <p>Starbucks Japan certification with hands-on experience at multiple café chains.</p>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🌏</div>
+          <h4>Bicultural</h4>
+          <p>Native Japanese speaker with B2 English, bridging two cultures effortlessly.</p>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🎭</div>
+          <h4>Stage Leader</h4>
+          <p>Led Makeup & Costume for a 100-member student musical organization.</p>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">📊</div>
+          <h4>Finance Focused</h4>
+          <p>Building a foundation in accounting to complement real-world business experience.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-block reveal">
+      <h3>Skills & Proficiencies</h3>
+      <div class="skill-group">
+        <p class="skill-group-label">Service & Hospitality</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Barista Craft</span>
+          <span class="skill-tag">Food & Beverage Service</span>
+          <span class="skill-tag">Customer Experience</span>
+          <span class="skill-tag">POS / Order Accuracy</span>
+          <span class="skill-tag">Fast-Paced Environments</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-label">Creative & Communication</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Poster Design</span>
+          <span class="skill-tag">Social Media (Instagram)</span>
+          <span class="skill-tag">Stage Production</span>
+          <span class="skill-tag">Event Coordination</span>
+          <span class="skill-tag">Public Relations</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-label">Professional Strengths</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Teamwork</span>
+          <span class="skill-tag">Multitasking</span>
+          <span class="skill-tag">Attention to Detail</span>
+          <span class="skill-tag">Leadership</span>
+          <span class="skill-tag">Cross-cultural Communication</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-label">Languages</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Japanese (Native)</span>
+          <span class="skill-tag">English (B2 — Duolingo 105)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Experience & Education</p>
+  <h2 class="section-title reveal">Where I've Been</h2>
+  <div class="exp-grid">
+    <div class="exp-column reveal">
+      <h3>💼 Professional</h3>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <p class="tl-date">Feb 2025 – Aug 2025</p>
+          <p class="tl-role">Server</p>
+          <p class="tl-org">Huge Co., Ltd — Italian Restaurant, Japan</p>
+          <div class="tl-desc">
+            <ul>
+              <li>Delivered full food & beverage service in a fast-paced restaurant setting.</li>
+              <li>Took orders accurately and ensured a positive, memorable dining experience for every guest.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <p class="tl-date">Oct 2023 – Dec 2024</p>
+          <p class="tl-role">Barista</p>
+          <p class="tl-org">Starbucks Coffee Japan Co., Ltd.</p>
+          <div class="tl-desc">
+            <ul>
+              <li>Certified Starbucks Barista, preparing a full range of beverages with consistency and speed.</li>
+              <li>Delivered friendly service and supported daily operations of a high-traffic store.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <p class="tl-date">Apr 2022 – Mar 2024</p>
+          <p class="tl-role">Server / Café Staff</p>
+          <p class="tl-org">Becks Coffee Shop Co. — Café Chain, Japan</p>
+          <div class="tl-desc">
+            <ul>
+              <li>Prepared and served drinks and light meals to a steady stream of customers.</li>
+              <li>Managed front-counter service and maintained a clean, organized work environment.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="exp-column reveal">
+      <h3>🎓 Education</h3>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <p class="tl-date">2025 – Present</p>
+          <p class="tl-role">Associate's — Accounting</p>
+          <p class="tl-org">Orange Coast College, Costa Mesa, CA</p>
+          <div class="tl-desc">Currently pursuing accounting studies in Southern California, building analytical and financial skills alongside real-world work experience.</div>
+        </div>
+
+        <div class="tl-item">
+          <p class="tl-date">2019 – 2022</p>
+          <p class="tl-role">High School Diploma</p>
+          <p class="tl-org">Yamawaki High School, Japan</p>
+          <div class="tl-desc">Completed high school education in Japan, developing a strong academic foundation and active participation in student organizations.</div>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <h3>📜 Certifications</h3>
+        <div class="timeline" style="margin-top: 1.2rem;">
+          <div class="tl-item">
+            <p class="tl-date">Ongoing</p>
+            <p class="tl-role">Starbucks Barista Certification</p>
+            <p class="tl-org">Starbucks Coffee Japan Co., Ltd.</p>
+            <div class="tl-desc">Certified in the preparation of standard and specialty beverages to Starbucks quality standards.</div>
+          </div>
+          <div class="tl-item">
+            <p class="tl-date">B2 Level</p>
+            <p class="tl-role">Duolingo English Test — Score 105</p>
+            <p class="tl-org">Certificate B2 (Upper Intermediate)</p>
+            <div class="tl-desc">Demonstrates strong reading, writing, listening, and speaking proficiency in English for academic and professional settings.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Projects & Highlights</p>
+  <h2 class="section-title reveal">Selected Work</h2>
+  <div class="projects-intro reveal">
+    <p>From organizing film festivals in Tokyo to designing stage productions and crafting social media campaigns, here are some of the creative and professional projects I've been part of.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="proj-card reveal">
+      <div class="proj-banner" style="background: linear-gradient(135deg, #1A3F62, #2B5F8E);">🎭</div>
+      <div class="proj-body">
+        <p class="proj-tag">Stage Production · Japan</p>
+        <h3>English Musical Stage Show</h3>
+        <p>As Chief of Makeup & Costume for a 100-member student organization with a 60-year history, I led a 10-person team to design and execute stage looks for a full English-language musical production — collaborating with professional directors and sponsors.</p>
+        <div class="proj-footer">
+          <span class="proj-btn solid">Makeup & Costume Lead</span>
+          <span class="proj-btn">100-Member Org</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner" style="background: linear-gradient(135deg, #7B4A2D, #C4955A);">🎬</div>
+      <div class="proj-body">
+        <p class="proj-tag">Event Production · Tokyo</p>
+        <h3>Tokyo Film Festival — Co-Production Intern</h3>
+        <p>Assisted in organizing and executing a film festival event in Tokyo, working closely with team members and professional partners to coordinate logistics, communications, and on-site operations from start to finish.</p>
+        <div class="proj-footer">
+          <span class="proj-btn solid">Event Coordination</span>
+          <span class="proj-btn">Tokyo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner" style="background: linear-gradient(135deg, #2E7D4F, #52B788);">📸</div>
+      <div class="proj-body">
+        <p class="proj-tag">Marketing · Social Media</p>
+        <h3>Dance Club — Instagram & Poster Campaign</h3>
+        <p>Served as Public Relations Officer for a university dance club, creating event posters from scratch and managing the club's Instagram presence to grow awareness and drive attendance at performances and events.</p>
+        <div class="proj-footer">
+          <span class="proj-btn solid">Visual Design</span>
+          <span class="proj-btn">Instagram Growth</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner" style="background: linear-gradient(135deg, #1C1C1C, #3A3A3A);">☕</div>
+      <div class="proj-body">
+        <p class="proj-tag">Hospitality · Certification</p>
+        <h3>Starbucks Barista Excellence Program</h3>
+        <p>Completed Starbucks Japan's formal barista certification, mastering the preparation of a full beverage menu under strict quality and speed standards — while delivering the warm, consistent service experience the brand is known for worldwide.</p>
+        <div class="proj-footer">
+          <span class="proj-btn solid">Certified ✓</span>
+          <span class="proj-btn">Japan</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner" style="background: linear-gradient(135deg, #3C2A6E, #6A4FA0);">🌏</div>
+      <div class="proj-body">
+        <p class="proj-tag">Academic · Cross-Cultural</p>
+        <h3>Relocation & Enrollment — OCC, California</h3>
+        <p>Independently navigated international relocation from Japan to the United States and enrolled at Orange Coast College to pursue an Accounting degree — demonstrating adaptability, self-direction, and a commitment to lifelong learning.</p>
+        <div class="proj-footer">
+          <span class="proj-btn solid">Ongoing</span>
+          <span class="proj-btn">Costa Mesa, CA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner" style="background: linear-gradient(135deg, #B5451B, #E07043);">🍽️</div>
+      <div class="proj-body">
+        <p class="proj-tag">Hospitality · Restaurant</p>
+        <h3>Italian Restaurant Service Role — Huge Co., Ltd.</h3>
+        <p>Provided full-service dining experiences in a Japanese Italian restaurant, taking accurate orders, coordinating with kitchen staff, and ensuring every customer left with a positive impression of the establishment.</p>
+        <div class="proj-footer">
+          <span class="proj-btn solid">Front-of-House</span>
+          <span class="proj-btn">2025</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <p class="section-label">Leadership & Activities</p>
+  <h2 class="section-title reveal">Beyond the Counter</h2>
+  <div class="lead-grid">
+
+    <div class="lead-card reveal">
+      <div class="lead-icon">🎭</div>
+      <h3>Chief, Makeup & Costume</h3>
+      <p class="role">English Musical Student Organization</p>
+      <p>Led a 10-member team within a 100-member organization with 60 years of history, directing the visual transformation of every performer on stage.</p>
+    </div>
+
+    <div class="lead-card reveal">
+      <div class="lead-icon">💃</div>
+      <h3>Public Relations Officer</h3>
+      <p class="role">Dance Club</p>
+      <p>Managed club's public image through original poster creation and Instagram content strategy to drive engagement and event attendance.</p>
+    </div>
+
+    <div class="lead-card reveal">
+      <div class="lead-icon">🎬</div>
+      <h3>Co-Producer Intern</h3>
+      <p class="role">Film Festival — Tokyo</p>
+      <p>Contributed to the planning and execution of a professional film event, gaining first-hand experience in large-scale creative production.</p>
+    </div>
+
+    <div class="lead-card reveal">
+      <div class="lead-icon">🌸</div>
+      <h3>International Student</h3>
+      <p class="role">Orange Coast College, USA</p>
+      <p>Pursuing academic growth in a new country, embracing new perspectives, languages, and professional opportunities in Southern California.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Let's Connect</h2>
+  <p class="sub">Whether you're looking for a reliable team member, a certified barista, or just want to say hello — I'd love to hear from you.</p>
+  <div class="contact-links">
+    <a href="mailto:atakeuchi4@student.cccd.edu" class="contact-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      atakeuchi4@student.cccd.edu
+    </a>
+    <a href="tel:9497406919" class="contact-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+      949-740-6919
+    </a>
+    <a href="#" class="contact-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Costa Mesa, CA 92626
+    </a>
+  </div>
+  <p class="footer-note">© 2025 Ayane Takeuchi · Crafted with care · Orange Coast College</p>
+</section>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Burger menu
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Dot grid in hero
+  const grid = document.getElementById('heroDots');
+  for (let i = 0; i < 48; i++) {
+    const s = document.createElement('span');
+    grid.appendChild(s);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        // stagger siblings
+        const siblings = Array.from(e.target.parentElement.querySelectorAll('.reveal'));
+        const idx = siblings.indexOf(e.target);
+        setTimeout(() => e.target.classList.add('visible'), idx * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
